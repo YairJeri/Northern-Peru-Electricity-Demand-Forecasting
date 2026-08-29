@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy-forecast"
+version = "0.1.0"
+description = "Monthly electricity demand forecasting pipeline for Northern Peru (ENOSA & Hidrandina)"
+requires-python = ">=3.11"
+dependencies = [
+    "polars",
+    "pandas",
+    "numpy",
+    "pyarrow",
+    "scikit-learn",
+    "lightgbm",
+    "xgboost",
+    "catboost",
+    "joblib",
+    "scipy",
+]
+
+[project.scripts]
+energy-forecast = "energy_forecast.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
