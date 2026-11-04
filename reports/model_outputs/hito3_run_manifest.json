@@ -1,0 +1,161 @@
+{
+  "run_name": "hito3_oficial_validation_selection_v2",
+  "executed_at": "2026-11-29T18:09:41.785331-05:00",
+  "dataset": "data/processed/dataset_ml.parquet",
+  "target": "TARGET_CONSUMO_MWH",
+  "internal_training_target": "LOG_DELTA",
+  "features": [
+    "DISTRIBUIDORA",
+    "UBIGEO",
+    "TARIFA",
+    "MES",
+    "MES_SIN",
+    "MES_COS",
+    "n_registros",
+    "consumo_mediano",
+    "consumo_total_mwh",
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "lag_12",
+    "RATIO_LAG1",
+    "RATIO_LAG2",
+    "RATIO_LAG3",
+    "ROLLING_MEAN_3",
+    "HAS_LAG1",
+    "HAS_LAG2",
+    "HAS_LAG3",
+    "HAS_LAG12"
+  ],
+  "random_state": 42,
+  "splits": {
+    "TRAIN": "TARGET_PERIODO <= 202412",
+    "VALIDATION": "202501 <= TARGET_PERIODO <= 202503",
+    "TEST": "202504 <= TARGET_PERIODO <= 202507",
+    "FUTURE_HOLDOUT": "TARGET_PERIODO > 202507"
+  },
+  "cv": {
+    "type": "expanding calendar window",
+    "folds": 3,
+    "validation_months": 3,
+    "source": "TRAIN only"
+  },
+  "tuning_metric": "negative MAE on LOG_DELTA inside TRAIN CV",
+  "selection_metric": "MAE_MWh on VALIDATION",
+  "champion": {
+    "name": "LightGBM Avanzado (Hito 3)",
+    "family": "LightGBM",
+    "hyperparameters": {
+      "subsample": 0.8,
+      "num_leaves": 31,
+      "n_estimators": 120,
+      "min_child_samples": 20,
+      "learning_rate": 0.05,
+      "colsample_bytree": 0.8
+    },
+    "model_path": "models/modelo_campeon_hito3.joblib"
+  },
+  "validation_metrics": [
+    {
+      "MODELO": "LightGBM Avanzado (Hito 3)",
+      "MAE_MWh": 9.670650147293605,
+      "RMSE_MWh": 57.05586545503822,
+      "R2": 0.9956911109668071,
+      "WAPE_pct": 5.949273454917671,
+      "MEJORA_MAE_pct": 25.57586074216347,
+      "HIPERPARAMETROS_SELECCIONADOS": "{\"colsample_bytree\": 0.8, \"learning_rate\": 0.05, \"min_child_samples\": 20, \"n_estimators\": 120, \"num_leaves\": 31, \"subsample\": 0.8}"
+    },
+    {
+      "MODELO": "Blend Convexo (LGBM+XGB+CB)",
+      "MAE_MWh": 9.891362659126662,
+      "RMSE_MWh": 59.76760838937813,
+      "R2": 0.9952717931185372,
+      "WAPE_pct": 6.085053269906023,
+      "MEJORA_MAE_pct": 23.877284279731178,
+      "HIPERPARAMETROS_SELECCIONADOS": "{\"weights\": {\"LightGBM\": 0.0, \"XGBoost\": 0.0, \"CatBoost\": 1.0}}"
+    },
+    {
+      "MODELO": "CatBoost Avanzado (Hito 3)",
+      "MAE_MWh": 9.891362659126663,
+      "RMSE_MWh": 59.76760838937818,
+      "R2": 0.9952717931185372,
+      "WAPE_pct": 6.085053269906024,
+      "MEJORA_MAE_pct": 23.877284279731168,
+      "HIPERPARAMETROS_SELECCIONADOS": "{\"depth\": 6, \"iterations\": 120, \"l2_leaf_reg\": 3, \"learning_rate\": 0.05}"
+    },
+    {
+      "MODELO": "XGBoost Avanzado (Hito 3)",
+      "MAE_MWh": 10.201610220764127,
+      "RMSE_MWh": 59.13642247093764,
+      "R2": 0.9953711318463632,
+      "WAPE_pct": 6.2759140243320575,
+      "MEJORA_MAE_pct": 21.48965703853966,
+      "HIPERPARAMETROS_SELECCIONADOS": "{\"colsample_bytree\": 0.8, \"learning_rate\": 0.03, \"max_depth\": 7, \"min_child_weight\": 1, \"n_estimators\": 120, \"subsample\": 0.8}"
+    },
+    {
+      "MODELO": "Stacking L1 (LGBM+XGB+CB)",
+      "MAE_MWh": 10.703478232842132,
+      "RMSE_MWh": 64.01275877826794,
+      "R2": 0.9945762732161664,
+      "WAPE_pct": 6.584657490040366,
+      "MEJORA_MAE_pct": 17.627342276755012,
+      "HIPERPARAMETROS_SELECCIONADOS": "{\"coefs\": {\"LightGBM\": 0.3259, \"XGBoost\": -0.054, \"CatBoost\": 0.3711}, \"intercept\": 4e-05}"
+    },
+    {
+      "MODELO": "Referencia Temporal (Persistencia)",
+      "MAE_MWh": 12.993969757299315,
+      "RMSE_MWh": 77.64710934763295,
+      "R2": 0.9920197719936249,
+      "WAPE_pct": 7.993741700265937,
+      "MEJORA_MAE_pct": 0.0,
+      "HIPERPARAMETROS_SELECCIONADOS": "No aplica"
+    },
+    {
+      "MODELO": "Decision Tree Baseline (Hito 2)",
+      "MAE_MWh": 15.00030866995049,
+      "RMSE_MWh": 100.56021291524603,
+      "R2": 0.9866150398198743,
+      "WAPE_pct": 9.228018470990031,
+      "MEJORA_MAE_pct": -15.440538573857477,
+      "HIPERPARAMETROS_SELECCIONADOS": "{\"max_depth\": 8, \"min_samples_leaf\": 10, \"criterion\": \"squared_error\"}"
+    }
+  ],
+  "test_metrics": [
+    {
+      "MODELO": "LightGBM Avanzado (Hito 3)",
+      "MAE_MWh": 7.960840458863454,
+      "RMSE_MWh": 42.7719057023863,
+      "R2": 0.9975273416795276,
+      "WAPE_pct": 4.934525984438063,
+      "MEJORA_MAE_pct": 15.770110437529352,
+      "SELECCIONADO_EN_VALIDATION": true
+    },
+    {
+      "MODELO": "Referencia Temporal (Persistencia)",
+      "MAE_MWh": 9.451324820934438,
+      "RMSE_MWh": 54.05945206918384,
+      "R2": 0.9960500628439473,
+      "WAPE_pct": 5.858402533910818,
+      "MEJORA_MAE_pct": 0.0,
+      "SELECCIONADO_EN_VALIDATION": false
+    }
+  ],
+  "outputs": [
+    "metricas_hito3_validation.csv",
+    "metricas_hito3_comparativa.csv",
+    "predicciones_test_comparativa.csv",
+    "resultados_randomsearch_lgbm.csv",
+    "resultados_randomsearch_xgb.csv",
+    "resultados_randomsearch_cb.csv",
+    "hito3_errores_por_distribuidora.csv",
+    "hito3_errores_por_tarifa.csv",
+    "hito3_errores_por_ubigeo.csv",
+    "hito3_errores_por_mes.csv",
+    "hito3_errores_por_rango_consumo.csv",
+    "hito3_peores_predicciones.csv",
+    "hito3_resumen_errores_campeon.json",
+    "hito3_analisis_errores_campeon.png",
+    "hito3_importancia_variables.csv",
+    "importancia_variables_campeon.png"
+  ]
+}

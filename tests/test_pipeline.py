@@ -18,6 +18,7 @@ from energy_forecast.features import (
     run_anti_leakage_checks,
 )
 from energy_forecast.preprocess import iter_clean_lines, normalize_periodo, normalize_ubigeo
+from energy_forecast.train import expanding_calendar_cv
 
 
 class TestPreprocess(unittest.TestCase):
@@ -75,6 +76,15 @@ class TestFeaturesAndLeakage(unittest.TestCase):
         checks = run_anti_leakage_checks(with_splits)
         self.assertTrue(all(checks.values()), msg=f"Failed checks: {checks}")
 
+    def test_expanding_calendar_cv_is_strictly_chronological(self) -> None:
+        periods = [202301 + i for i in range(12)]
+        frame = pd.DataFrame({"PERIODO": periods, "val": range(12)})
+        splits = expanding_calendar_cv(frame, n_splits=3, validation_months=3)
+        self.assertEqual(len(splits), 3)
+        for tr_idx, va_idx in splits:
+            self.assertLess(frame.loc[tr_idx, "PERIODO"].max(), frame.loc[va_idx, "PERIODO"].min())
+
 
 if __name__ == "__main__":
     unittest.main()
+
