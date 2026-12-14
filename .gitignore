@@ -43,6 +43,7 @@ scratch/
 .env
 
 # Web build & dependencies
+!web/src/lib/
 web/node_modules/
 web/.astro/
 docs/
