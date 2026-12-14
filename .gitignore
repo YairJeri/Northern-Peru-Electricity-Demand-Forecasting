@@ -41,3 +41,8 @@ data/raw/
 catboost_info/
 scratch/
 .env
+
+# Web build & dependencies
+web/node_modules/
+web/.astro/
+docs/
