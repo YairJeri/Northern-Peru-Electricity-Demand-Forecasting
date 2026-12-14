@@ -2,8 +2,6 @@
 
 End-to-end time-series forecasting pipeline and interactive web dashboard predicting next-month (`t+1`) electricity demand (MWh) across **619 districts** in Northern Peru (**ENOSA** & **Hidrandina**), built from **51.4M+ raw utility billing records**.
 
-> **Live Interactive Dashboard:** GitHub Pages (`docs/` — enable Pages on `main` / `/docs`)
-
 ---
 
 ## Key Results
@@ -33,7 +31,8 @@ End-to-end time-series forecasting pipeline and interactive web dashboard predic
 │   ├── evaluate.py          # Segment metrics & static web JSON exporter
 │   └── cli.py               # CLI entrypoint (check / train / export-web)
 ├── tests/                   # Unit & anti-leakage tests
-├── docs/                    # Static GitHub Pages web dashboard (Leaflet + Plotly.js)
+├── web/                     # Astro + Preact + Plotly.js dashboard source
+├── docs/                    # Built static web dashboard (deployed via GitHub Actions)
 ├── database/                # PostgreSQL schema with CHECK/UNIQUE constraints
 ├── scripts/                 # DB initialization, persistence & verification
 ├── notebooks/               # Original CRISP-DM exploration & modeling notebooks
@@ -54,8 +53,9 @@ python -m src.energy_forecast.cli check
 # 3. Retrain & evaluate on blind TEST
 python -m src.energy_forecast.cli train
 
-# 4. Export static web bundle & preview locally
-python -m src.energy_forecast.cli export-web
+# 4. Export static web data, build Astro dashboard & preview locally
+python scripts/export_web_data.py
+cd web && npm install && npm run build && cd ..
 python -m http.server 8000 --directory docs
 ```
 
