@@ -2,6 +2,12 @@
 
 End-to-end time-series forecasting pipeline and interactive web dashboard predicting next-month (`t+1`) electricity demand (MWh) across **619 districts** in Northern Peru (**ENOSA** & **Hidrandina**), built from **51.4M+ raw utility billing records**.
 
+**[Live Dashboard](https://yairjeri.github.io/Northern-Peru-Electricity-Demand-Forecasting/)** · **[Tests](tests/)** · **[PostgreSQL Schema](database/)**
+
+<a href="https://yairjeri.github.io/Northern-Peru-Electricity-Demand-Forecasting/">
+  <img src="showcase.png" width="100%" alt="Northern Peru Electricity Demand Forecasting interactive web dashboard" />
+</a>
+
 ---
 
 ## Key Results
